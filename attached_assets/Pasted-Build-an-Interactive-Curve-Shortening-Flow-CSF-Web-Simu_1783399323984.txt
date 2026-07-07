@@ -1,0 +1,319 @@
+Build an Interactive Curve Shortening Flow (CSF) Web Simulation
+
+Create a complete, polished, interactive web application that simulates the Curve Shortening Flow (CSF), inspired by the geometric flow concepts that later generalize to Ricci Flow. The application should be written entirely in HTML, CSS, and vanilla JavaScript (no backend required) and should run directly in Replit.
+
+Goal
+
+The simulation should numerically evolve a closed planar curve according to the Curve Shortening Flow equation
+
+[
+\frac{\partial X}{\partial t}=\kappa N
+]
+
+where
+
+* (X) is the position of a point on the curve,
+* (\kappa) is the curvature,
+* (N) is the inward unit normal.
+
+Each point on the curve moves inward with speed proportional to its curvature.
+
+The emphasis should be on mathematical correctness, numerical stability, interactivity, and beautiful visualization.
+
+⸻
+
+Interface
+
+Use a modern dark theme.
+
+Layout:
+
+* Large canvas occupying most of the screen.
+* Sidebar containing controls.
+* Responsive design.
+* Smooth animations using requestAnimationFrame().
+* No external libraries unless absolutely necessary.
+
+⸻
+
+Curve Creation
+
+Allow users to
+
+* Draw a freehand closed curve using the mouse.
+* Draw using touch on mobile.
+* Automatically close the curve when drawing finishes.
+* Smooth the initial stroke slightly before simulation starts.
+* Resample the curve into approximately 250–400 evenly spaced points.
+
+Also include preset buttons:
+
+* Circle
+* Ellipse
+* Square
+* Rounded Square
+* Triangle
+* Pentagon
+* Hexagon
+* Star
+* Heart
+* Spiral
+* Random Noisy Blob
+
+⸻
+
+Numerical Algorithm
+
+Implement a discrete approximation of Curve Shortening Flow.
+
+For every point:
+
+1. Compute neighboring tangent vectors.
+2. Estimate curvature.
+3. Compute inward normal.
+4. Move point:
+
+[
+X_{new}=X+\Delta t,\kappa N
+]
+
+Use stable finite difference approximations.
+
+Maintain evenly spaced points by periodically resampling the curve.
+
+Prevent self-intersections if possible.
+
+Avoid numerical explosions.
+
+Clamp timestep if needed.
+
+Implement adaptive timestep when curvature becomes large.
+
+⸻
+
+Animation Controls
+
+Include
+
+* Play
+* Pause
+* Step one frame
+* Reset
+* Restart
+* Clear Canvas
+
+Sliders
+
+* Time Step
+* Simulation Speed
+* Number of Points
+* Smoothing Strength
+
+Checkboxes
+
+* Show Normals
+* Show Curvature Colors
+* Show Control Points
+* Show Tangents
+* Show Grid
+* Show Bounding Box
+* Show Curve Length
+* Show Area
+* Show Curvature Graph
+
+⸻
+
+Visualization
+
+Render
+
+* Smooth anti-aliased curve
+* Optional control polygon
+* Small point markers
+* Normal vectors
+* Tangent vectors
+
+Color the curve by curvature:
+
+Blue → Green → Yellow → Orange → Red
+
+High curvature should appear bright red.
+
+Animate everything smoothly.
+
+⸻
+
+Statistics Panel
+
+Continuously display
+
+Current Time
+
+Iteration Number
+
+Curve Length
+
+Enclosed Area
+
+Maximum Curvature
+
+Minimum Curvature
+
+Average Curvature
+
+Average Point Spacing
+
+Simulation FPS
+
+Number of Points
+
+⸻
+
+Mathematical Plots
+
+Display live graphs of
+
+Curve Length vs Time
+
+Area vs Time
+
+Maximum Curvature vs Time
+
+Average Curvature vs Time
+
+These should update continuously.
+
+⸻
+
+Mathematical Explanation Panel
+
+Include a collapsible section explaining
+
+* What Curve Shortening Flow is.
+* Why high-curvature regions move faster.
+* Why every embedded curve becomes convex.
+* Why curves become circular before shrinking.
+* Difference between Mean Curvature Flow and Curve Shortening Flow.
+* Relationship to Ricci Flow.
+* Why Ricci Flow acts on metrics while Curve Shortening Flow acts on curves.
+* Mention that Curve Shortening Flow is a lower-dimensional analogue that builds geometric intuition for Ricci Flow.
+
+Use simple mathematical language.
+
+⸻
+
+Preset Demonstrations
+
+Include buttons
+
+“Smooth a Star”
+
+“Smooth a Polygon”
+
+“Smooth Random Blob”
+
+“Shrink Circle”
+
+“High Curvature Example”
+
+Each instantly loads an interesting example.
+
+⸻
+
+User Interaction
+
+Allow
+
+* Dragging control points while paused.
+* Zoom using mouse wheel.
+* Pan by dragging background.
+* Reset camera.
+* Fit curve to screen.
+
+⸻
+
+Numerical Stability
+
+Ensure
+
+* No flickering.
+* No exploding points.
+* No disappearing curve.
+* Periodic resampling.
+* Stable timestep.
+* Smooth interpolation.
+* Consistent point spacing.
+
+⸻
+
+Performance
+
+Target
+
+60 FPS
+
+Use efficient loops.
+
+Avoid unnecessary allocations.
+
+Support several hundred points smoothly.
+
+⸻
+
+Visual Polish
+
+Add
+
+* Subtle glow around curve.
+* Smooth fade transitions.
+* Modern typography.
+* Rounded UI controls.
+* Tooltips.
+* Animated buttons.
+* Elegant dark theme.
+
+⸻
+
+Educational Features
+
+Hovering over a point should display
+
+Point Index
+
+Curvature
+
+Normal Vector
+
+Tangent Vector
+
+Local Speed
+
+Coordinates
+
+⸻
+
+Optional Advanced Features
+
+If feasible, also include
+
+* Save curve as PNG.
+* Export simulation as GIF.
+* Export curve coordinates as CSV.
+* Import curve coordinates from CSV.
+* Record simulation.
+* Adjustable color maps.
+* Multiple simultaneous curves.
+* Side-by-side comparison of different timestep values.
+* Toggle between explicit and semi-implicit numerical integration.
+
+⸻
+
+Code Requirements
+
+Generate all necessary files:
+
+* index.html
+* style.css
+* script.js
+
+The code should be clean, modular, well-commented, and easy to understand. Avoid placeholders or TODOs. Produce a fully working project that runs immediately in Replit without requiring additional configuration.
