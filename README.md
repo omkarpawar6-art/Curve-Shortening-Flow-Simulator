@@ -36,11 +36,6 @@ Under this flow, curves evolve toward simpler shapes while reducing their total 
 - TypeScript
 - HTML5
 - CSS
-- Replit
-
-## Live Demo
-
-https://curve-shortener--omkarsachinpawa.replit.app
 
 ## Repository
 
@@ -53,7 +48,3 @@ This repository contains the source code for the Curve Shortening Flow Simulator
 17yo Student Intrested in Pure Mathematics, Theoretical Computer Science, Machine Learning, Cryptography.
 
 GitHub: https://github.com/omkarpawar6-art
-
----
-
-*Built with the assistance of Replit AI and further developed as a mathematical visualization project.*
